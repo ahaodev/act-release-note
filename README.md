@@ -12,7 +12,7 @@ steps:
     with:
       fetch-depth: 0
 
-  - uses: ahaodev/changelog-action@main
+  - uses: ahaodev/act-release-note@main
     id: notes
     with:
       version: ${{ github.ref_name }}
@@ -20,7 +20,7 @@ steps:
   - run: cat "${{ steps.notes.outputs.changelog_file }}"
 ```
 
-`changelog_file` 是工作区相对路径，可以直接传给 `ahaodev/pms-releaser`、Docker Action 或 `gh release`。Forgejo Actions 中使用对应实例的完整仓库地址即可。生产环境建议将 `@main` 固定为已发布的 tag 或提交 SHA。
+`changelog_file` 是工作区相对路径，可以直接传给 `ahaodev/act-pms-releaser` 或 `gh release`。Forgejo Actions 中使用对应实例的完整仓库地址即可。生产环境建议将 `@main` 固定为已发布的 tag 或提交 SHA。
 
 ### 输入与输出
 
