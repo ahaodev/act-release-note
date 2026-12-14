@@ -10,6 +10,7 @@ Release Note resolves Markdown release notes for GitHub Actions and Forgejo Acti
 - `tests/test_changelog.py`: Git collector regressions.
 - `tests/test_action.py`: CHANGELOG resolution and composite Action wiring.
 - `.github/workflows/test.yml`: Linux and macOS tests.
+- `.github/workflows/github-release.yml`: waits for tests, then publishes notes and the source archive to GitHub on `v*` tags.
 
 ## Behavior to preserve
 

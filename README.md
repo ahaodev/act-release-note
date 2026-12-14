@@ -56,4 +56,4 @@ for script in scripts/*.sh; do /bin/bash -n "$script"; done
 PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s tests -v
 ```
 
-测试需要 Git、Bash 和 Python 3。CI 同时覆盖 Linux 与 macOS。
+测试需要 Git、Bash 和 Python 3。CI 同时覆盖 Linux 与 macOS。推送 `v*` 标签时，标签流水线在测试通过后创建或更新 GitHub Release，附上生成的发布说明和源码包 `act-release-note-source.tar.gz`。
