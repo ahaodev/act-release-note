@@ -1,0 +1,34 @@
+name: 'Collect Git Changelog'
+description: 'Resolve versioned CHANGELOG.md release notes or collect categorized Git commits'
+author: 'ahaodev'
+
+branding:
+  icon: 'file-text'
+  color: 'blue'
+
+inputs:
+  version:
+    description: 'Release version or tag name (for example, github.ref_name)'
+    required: true
+
+outputs:
+  changelog_file:
+    description: 'Workspace-relative Markdown file containing release notes'
+    value: ${{ steps.collect.outputs.changelog_file }}
+
+runs:
+  using: 'composite'
+  steps:
+    - name: Collect changelog
+      id: collect
+      shell: bash
+      env:
+        RELEASE_VERSION: ${{ inputs.version }}
+        COLLECTOR: ${{ github.action_path }}/scripts/resolve-changelog.sh
+        WORKSPACE: ${{ github.workspace }}
+      run: |
+        cd "$WORKSPACE"
+        notes_dir=$(mktemp -d './.changelog-action.XXXXXX')
+        notes_file="$notes_dir/changelog.md"
+        bash "$COLLECTOR" "$RELEASE_VERSION" "$notes_file"
+        printf 'changelog_file=%s\n' "$notes_file" >> "$GITHUB_OUTPUT"
