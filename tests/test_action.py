@@ -13,7 +13,7 @@ BASH = os.environ.get('TEST_BASH', '/bin/bash')
 
 class ResolveChangelogTests(unittest.TestCase):
     def setUp(self):
-        self.temp = tempfile.TemporaryDirectory(prefix='changelog-action-resolve-')
+        self.temp = tempfile.TemporaryDirectory(prefix='act-release-note-resolve-')
         self.addCleanup(self.temp.cleanup)
         self.base = Path(self.temp.name)
         self.output = self.base / 'notes.md'
@@ -77,7 +77,7 @@ class ActionContractTests(unittest.TestCase):
     def test_composite_step_emits_workspace_relative_file(self):
         action = (ROOT / 'action.yml').read_text()
         command = textwrap.dedent(action.split('      run: |\n', 1)[1])
-        with tempfile.TemporaryDirectory(prefix='changelog-action-wiring-') as temp:
+        with tempfile.TemporaryDirectory(prefix='act-release-note-wiring-') as temp:
             base = Path(temp)
             output = base / 'action-output'
             env = dict(os.environ, WORKSPACE=str(base), GITHUB_OUTPUT=str(output),

@@ -1,4 +1,4 @@
-name: 'Collect Git Changelog'
+name: 'Release Note'
 description: 'Resolve versioned CHANGELOG.md release notes or collect categorized Git commits'
 author: 'ahaodev'
 
@@ -28,7 +28,7 @@ runs:
         WORKSPACE: ${{ github.workspace }}
       run: |
         cd "$WORKSPACE"
-        notes_dir=$(mktemp -d './.changelog-action.XXXXXX')
+        notes_dir=$(mktemp -d './.act-release-note.XXXXXX')
         notes_file="$notes_dir/changelog.md"
         bash "$COLLECTOR" "$RELEASE_VERSION" "$notes_file"
         printf 'changelog_file=%s\n' "$notes_file" >> "$GITHUB_OUTPUT"

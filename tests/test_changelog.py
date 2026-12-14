@@ -15,7 +15,7 @@ BASH = os.environ.get('TEST_BASH', '/bin/bash')
 
 class ChangelogTests(unittest.TestCase):
     def setUp(self):
-        self.temp = tempfile.TemporaryDirectory(prefix='changelog-action-test-')
+        self.temp = tempfile.TemporaryDirectory(prefix='act-release-note-test-')
         self.addCleanup(self.temp.cleanup)
         self.base = Path(self.temp.name)
         self.repo = self.base / 'repo'

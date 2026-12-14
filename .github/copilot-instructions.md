@@ -1,6 +1,6 @@
 # Repository instructions
 
-Changelog Action resolves Markdown release notes for GitHub Actions and Forgejo Actions. Keep [README.md](../README.md), [action.yml](../action.yml), scripts, and tests in sync.
+Release Note resolves Markdown release notes for GitHub Actions and Forgejo Actions. Keep [README.md](../README.md), [action.yml](../action.yml), scripts, and tests in sync.
 
 ## Files
 

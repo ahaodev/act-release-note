@@ -6,7 +6,7 @@ VERSION="${1:-}"
 OUTPUT="${2:-}"
 [ -n "$VERSION" ] && [ -n "$OUTPUT" ] && [ "$#" -eq 2 ] || { echo "Usage: $0 <version> <output_file>" >&2; exit 1; }
 SCRIPT_DIR=$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)
-TMP_DIR=$(mktemp -d "${TMPDIR:-/tmp}/changelog-action.XXXXXX")
+TMP_DIR=$(mktemp -d "${TMPDIR:-/tmp}/act-release-note.XXXXXX")
 trap 'rm -rf -- "$TMP_DIR"' EXIT
 if [ -e CHANGELOG.md ] || [ -L CHANGELOG.md ]; then
     [ -f CHANGELOG.md ] && [ -r CHANGELOG.md ] || { echo "Error: CHANGELOG.md is not readable" >&2; exit 1; }

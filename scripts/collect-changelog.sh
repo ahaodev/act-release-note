@@ -10,7 +10,7 @@ if [ -z "$VERSION" ] || [ "$#" -gt 2 ]; then
     echo "Usage: $0 <version> [output_file]" >&2
     exit 1
 fi
-TMP_DIR=$(mktemp -d "${TMPDIR:-/tmp}/changelog-action.XXXXXX")
+TMP_DIR=$(mktemp -d "${TMPDIR:-/tmp}/act-release-note.XXXXXX")
 trap 'rm -rf -- "$TMP_DIR"' EXIT
 
 # Category indices keep this compatible with Bash 3.2 (macOS).
